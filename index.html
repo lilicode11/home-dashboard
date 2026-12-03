@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="theme-color" content="#1e2433">
-  <meta name="apple-mobile-web-app-capable"content="yes"> <meta name="apple-mobile-web-app-status-bar-style"content="black-translucent">
+  <meta name="theme-color" content="#eef2f6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Home Dashboard</title>
   <style>
     * {
@@ -759,6 +760,345 @@
         margin-top: 8px;
       }
     }
+
+    html,
+    body {
+      background: #eef2f6;
+      color: #1e293b;
+    }
+
+    body {
+      color: #1e293b;
+    }
+
+    .page-title {
+      color: #1e293b;
+    }
+
+    .header-date {
+      color: #64748b;
+    }
+
+    .left-column {
+      width: 32%;
+      padding: 0 8px 0 0;
+    }
+
+    .middle-column {
+      width: 36%;
+      padding: 0 8px;
+    }
+
+    .right-column {
+      width: 32%;
+      padding: 0 0 0 8px;
+    }
+
+    .panel {
+      padding: 17px 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      background: #ffffff;
+      color: #1e293b;
+      box-shadow: 0 10px 28px rgba(30, 41, 59, 0.08);
+    }
+
+    .panel-heading {
+      margin-bottom: 10px;
+      color: #334155;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+    }
+
+    .left-column .clock-panel {
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 198px;
+      flex: 0 0 198px;
+      padding: 13px 15px;
+      text-align: center;
+    }
+
+    .left-column .weather-panel {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+    }
+
+    .middle-column .calendar-panel,
+    .right-column .meal-panel,
+    .right-column .shopping-panel {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+    }
+
+    .middle-column .calendar-panel {
+      margin-bottom: 0;
+    }
+
+    .right-column .shopping-panel {
+      margin-bottom: 0;
+    }
+
+    .clock-panel .panel-heading {
+      text-align: left;
+    }
+
+    .clock {
+      margin-top: 3px;
+    }
+
+    .flap {
+      width: 52px;
+      height: 78px;
+      margin: 0 2px;
+      border-radius: 9px;
+      background: #e8edf4;
+      color: #1e293b;
+      font-size: 55px;
+      line-height: 78px;
+      box-shadow: 0 4px 10px rgba(30, 41, 59, 0.12);
+    }
+
+    .flap:after {
+      background: #cbd5e1;
+    }
+
+    .flap-top,
+    .flap-bottom,
+    .flip-top,
+    .flip-bottom {
+      background: #f8fafc;
+      line-height: 78px;
+    }
+
+    .flap-top:before,
+    .flip-top:before {
+      height: 39px;
+    }
+
+    .flap-bottom:before,
+    .flip-bottom:before {
+      top: -39px;
+      height: 39px;
+    }
+
+    .clock-colon {
+      color: #818cf8;
+      font-size: 40px;
+      line-height: 78px;
+    }
+
+    .clock-date {
+      margin-top: 8px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .weather-heading-row .panel-heading {
+      margin-bottom: 10px;
+    }
+
+    .weather-icon,
+    .forecast-icon {
+      color: #f59e0b;
+    }
+
+    .temperature {
+      color: #1e293b;
+    }
+
+    .weather-description {
+      color: #475569;
+    }
+
+    .weather-details,
+    .weather-status {
+      color: #64748b;
+    }
+
+    .rain-warning {
+      border-color: #fed7aa;
+      background: #fff7ed;
+      color: #c2410c;
+    }
+
+    .forecast {
+      border-top-color: #e2e8f0;
+    }
+
+    .forecast-day,
+    .forecast-name {
+      color: #64748b;
+    }
+
+    .forecast-day + .forecast-day {
+      border-left-color: #e2e8f0;
+    }
+
+    .forecast-temperatures strong {
+      color: #1e293b;
+    }
+
+    .calendar-embed {
+      border-radius: 16px;
+      background: #ffffff;
+      color: #1e293b;
+    }
+
+    .agenda-day-heading {
+      border-bottom-color: #e2e8f0;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .agenda-event {
+      border-bottom-color: #edf1f5;
+    }
+
+    .agenda-time {
+      color: #64748b;
+    }
+
+    .agenda-title {
+      color: #1e293b;
+    }
+
+    .agenda-calendar-badge {
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+
+    .agenda-message {
+      color: #64748b;
+    }
+
+    .meal-panel {
+      padding: 15px 16px;
+    }
+
+    .meal-panel .panel-heading {
+      margin-bottom: 8px;
+    }
+
+    .meal-day-group {
+      margin-bottom: 7px;
+    }
+
+    .meal-day-heading {
+      display: inline-block;
+      margin: 0 0 5px;
+      padding: 4px 9px;
+      border-radius: 12px;
+      background: #e0e7ff;
+      color: #4338ca;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .meal-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      margin: 0 0 6px;
+    }
+
+    .meal-label {
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 48px;
+      flex: 0 0 48px;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .meal-input {
+      display: block;
+      width: 0;
+      height: 34px;
+      min-width: 0;
+      padding: 0 10px;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      border: 1px solid #dbe3ec;
+      border-radius: 12px;
+      outline: none;
+      background: #f8fafc;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 16px;
+      -webkit-appearance: none;
+    }
+
+    .meal-input:focus {
+      border-color: #a5b4fc;
+      background: #ffffff;
+    }
+
+    .meal-status {
+      min-height: 14px;
+      margin: 1px 0 0;
+      color: #64748b;
+      font-size: 10px;
+    }
+
+    .shopping-panel {
+      padding: 15px 16px;
+    }
+
+    .shopping-panel .panel-heading {
+      margin-bottom: 8px;
+    }
+
+    .shopping-input {
+      border-color: #dbe3ec;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 16px;
+    }
+
+    .shopping-input:focus {
+      border-color: #a5b4fc;
+    }
+
+    .add-button {
+      background: #a7f3d0;
+      color: #065f46;
+    }
+
+    .clear-button {
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+
+    .shopping-item {
+      border-bottom-color: #e2e8f0;
+      color: #334155;
+    }
+
+    .shopping-item:before {
+      border-color: #94a3b8;
+      color: #ffffff;
+    }
+
+    .shopping-item.completed:before {
+      border-color: #6ee7b7;
+      background: #6ee7b7;
+    }
+
+    .empty-list,
+    .shopping-status {
+      color: #64748b;
+    }
+
+    .night-button {
+      background: #c4b5fd;
+      color: #312e81;
+    }
   </style>
 </head>
 <body>
@@ -817,9 +1157,9 @@
       </section>
     </div>
 
-    <div class="dashboard-column right-column">
+    <div class="dashboard-column middle-column">
       <section class="panel calendar-panel" aria-label="Shared family calendar">
-        <h2 class="panel-heading">Family calendar</h2>
+        <h2 class="panel-heading">📅 Family Calendar</h2>
         <div class="calendar-embed" id="agendaList" role="log" aria-live="polite">
           <div class="agenda-message">Loading family agenda…</div>
           <!--
@@ -832,9 +1172,38 @@
           -->
         </div>
       </section>
+    </div>
+
+    <div class="dashboard-column right-column">
+      <section class="panel meal-panel" aria-label="Meal planner">
+        <h2 class="panel-heading">🍴 Meal Planner</h2>
+        <div class="meal-day-group">
+          <h3 class="meal-day-heading">Today</h3>
+          <label class="meal-row" for="mealTodayLunch">
+            <span class="meal-label">Lunch</span>
+            <input class="meal-input" id="mealTodayLunch" type="text" placeholder="Plan lunch…" autocomplete="off">
+          </label>
+          <label class="meal-row" for="mealTodayDinner">
+            <span class="meal-label">Dinner</span>
+            <input class="meal-input" id="mealTodayDinner" type="text" placeholder="Plan dinner…" autocomplete="off">
+          </label>
+        </div>
+        <div class="meal-day-group">
+          <h3 class="meal-day-heading">Tomorrow</h3>
+          <label class="meal-row" for="mealTomorrowLunch">
+            <span class="meal-label">Lunch</span>
+            <input class="meal-input" id="mealTomorrowLunch" type="text" placeholder="Plan lunch…" autocomplete="off">
+          </label>
+          <label class="meal-row" for="mealTomorrowDinner">
+            <span class="meal-label">Dinner</span>
+            <input class="meal-input" id="mealTomorrowDinner" type="text" placeholder="Plan dinner…" autocomplete="off">
+          </label>
+        </div>
+        <p class="meal-status" id="mealStatus" role="status" aria-live="polite"></p>
+      </section>
 
       <section class="panel shopping-panel" aria-label="Shopping list">
-        <h2 class="panel-heading">Shopping list</h2>
+        <h2 class="panel-heading">🛒 Shopping List</h2>
         <form class="shopping-form" id="shoppingForm">
           <input class="shopping-input" id="shoppingInput" type="text" placeholder="Add an item…" autocomplete="off" aria-label="Shopping item">
           <button class="add-button" type="submit">➕ Add</button>
@@ -857,8 +1226,10 @@
       var weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=51.92&longitude=4.48&current_weather=true&hourly=apparent_temperature,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=Europe%2FAmsterdam&temperature_unit=celsius&windspeed_unit=kmh";
       var agendaUrl = "https://script.google.com/macros/s/AKfycbzJieU8ce0spBdJM8QU_ELMbCM5CAo3_shxZ3TjYX94Bt-Q1P37o5P86KMs2iNnlqx5/exec";
       var storageKey = "ipad-dashboard-shopping-list";
+      var mealStorageKey = "ipad-dashboard-meal-planner";
       var weatherStatus = document.getElementById("weatherStatus");
       var shoppingStatus = document.getElementById("shoppingStatus");
+      var mealStatus = document.getElementById("mealStatus");
       var agendaList = document.getElementById("agendaList");
       var nightOverlay = document.getElementById("nightOverlay");
       var nightClock = document.getElementById("nightClock");
@@ -968,7 +1339,7 @@
 
       function updateNightMode(now) {
         var minutes = now.getHours() * 60 + now.getMinutes();
-        var automaticNight = minutes >= 23 * 60 || minutes < 6 * 60 + 30;
+        var automaticNight = minutes >= 22 * 60 + 30 || minutes < 7 * 60;
         var shouldDim = (automaticNight || manualNight) && now.getTime() >= wakeUntil;
         nightOverlay.className = shouldDim ? "night-overlay visible" : "night-overlay";
       }
@@ -1319,6 +1690,58 @@
         }
       }
 
+      function saveMeals() {
+        var meals = {
+          todayLunch: document.getElementById("mealTodayLunch").value,
+          todayDinner: document.getElementById("mealTodayDinner").value,
+          tomorrowLunch: document.getElementById("mealTomorrowLunch").value,
+          tomorrowDinner: document.getElementById("mealTomorrowDinner").value
+        };
+        try {
+          window.localStorage.setItem(mealStorageKey, JSON.stringify(meals));
+          mealStatus.innerHTML = "";
+        } catch (error) {
+          mealStatus.innerHTML = "Could not save meals. Check Safari storage settings.";
+        }
+      }
+
+      function loadMeals() {
+        var saved;
+        var meals;
+        var fields = [
+          ["mealTodayLunch", "todayLunch"],
+          ["mealTodayDinner", "todayDinner"],
+          ["mealTomorrowLunch", "tomorrowLunch"],
+          ["mealTomorrowDinner", "tomorrowDinner"]
+        ];
+        var i;
+        try {
+          saved = window.localStorage.getItem(mealStorageKey);
+        } catch (error) {
+          mealStatus.innerHTML = "Safari could not access meal storage.";
+          return;
+        }
+        if (!saved) {
+          return;
+        }
+        try {
+          meals = JSON.parse(saved);
+          if (!meals || typeof meals !== "object") {
+            throw new Error("Saved meals are invalid.");
+          }
+          for (i = 0; i < fields.length; i += 1) {
+            if (typeof meals[fields[i][1]] !== "string") {
+              throw new Error("Saved meal is invalid.");
+            }
+          }
+          for (i = 0; i < fields.length; i += 1) {
+            document.getElementById(fields[i][0]).value = meals[fields[i][1]];
+          }
+        } catch (error) {
+          mealStatus.innerHTML = "Saved meal data is invalid and could not be loaded.";
+        }
+      }
+
       function renderItems() {
         var list = document.getElementById("shoppingList");
         var i;
@@ -1441,6 +1864,11 @@
         renderItems();
       };
 
+      document.getElementById("mealTodayLunch").oninput = saveMeals;
+      document.getElementById("mealTodayDinner").oninput = saveMeals;
+      document.getElementById("mealTomorrowLunch").oninput = saveMeals;
+      document.getElementById("mealTomorrowDinner").oninput = saveMeals;
+
       nightToggle.onclick = function () {
         manualNight = !manualNight;
         nightToggle.setAttribute("aria-pressed", manualNight ? "true" : "false");
@@ -1467,6 +1895,7 @@
 
       updateDateAndClock();
       window.setInterval(updateDateAndClock, 1000);
+      loadMeals();
       loadItems();
       loadAgenda();
       window.setInterval(loadAgenda, 900000);
