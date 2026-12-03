@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#1e2433">
+  <title>Home Dashboard</title>
+  <style>
+    * {
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      background: #1e2433;
+    }
+
+    body {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      padding: 12px 14px;
+      color: #f2f4f8;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-header {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 38px;
+      flex: 0 0 38px;
+      margin-bottom: 8px;
+    }
+
+    .page-title {
+      margin: 0 auto 0 2px;
+      color: #f2f4f8;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .header-date {
+      margin-right: 12px;
+      color: #aeb8c7;
+      font-size: 14px;
+    }
+
+    .dashboard {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .dashboard-column {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .left-column {
+      width: 45%;
+      padding-right: 6px;
+    }
+
+    .right-column {
+      width: 55%;
+      padding-left: 6px;
+    }
+
+    .panel {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-height: 0;
+      margin: 0 0 12px;
+      padding: 18px 20px;
+      overflow: hidden;
+      border: 1px solid #394258;
+      border-radius: 22px;
+      background: #2a3246;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      font-size: 16px;
+    }
+
+    .dashboard-column .panel:last-child {
+      margin-bottom: 0;
+    }
+
+    .calendar-panel {
+      -webkit-box-flex: 65;
+      -webkit-flex: 65;
+      flex: 65;
+    }
+
+    .shopping-panel {
+      -webkit-box-flex: 35;
+      -webkit-flex: 35;
+      flex: 35;
+    }
+
+    .panel-heading {
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 auto;
+      flex: 0 0 auto;
+      margin: 0 0 12px;
+      color: #c0cada;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .clock-panel {
+      text-align: center;
+    }
+
+    .clock-panel .panel-heading {
+      text-align: left;
+    }
+
+    .clock {
+      display: inline-block;
+      margin-top: 12px;
+      white-space: nowrap;
+    }
+
+    .clock-group {
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .flap {
+      position: relative;
+      display: inline-block;
+      width: 78px;
+      height: 116px;
+      margin: 0 3px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #171d2a;
+      color: #f6f2e9;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 82px;
+      font-weight: bold;
+      line-height: 116px;
+      text-align: center;
+      vertical-align: middle;
+      -webkit-perspective: 500px;
+      perspective: 500px;
+      box-shadow: 0 5px 13px rgba(0, 0, 0, 0.3);
+    }
+
+    .flap:after {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      right: 0;
+      left: 0;
+      height: 2px;
+      margin-top: -1px;
+      background: #111621;
+      content: "";
+    }
+
+    .flap-top,
+    .flap-bottom,
+    .flip-top,
+    .flip-bottom {
+      position: absolute;
+      right: 0;
+      left: 0;
+      display: block;
+      height: 50%;
+      overflow: hidden;
+      background: #20283a;
+      line-height: 116px;
+      text-align: center;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    .flap-top,
+    .flip-top {
+      top: 0;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .flap-bottom,
+    .flip-bottom {
+      bottom: 0;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .flap-top:before,
+    .flip-top:before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 58px;
+      content: attr(data-digit);
+    }
+
+    .flap-bottom:before,
+    .flip-bottom:before {
+      position: absolute;
+      top: -58px;
+      right: 0;
+      left: 0;
+      height: 58px;
+      content: attr(data-digit);
+    }
+
+    .flip-top,
+    .flip-bottom {
+      z-index: 2;
+    }
+
+    .flip-top {
+      z-index: 3;
+      -webkit-transform-origin: 50% 100%;
+      transform-origin: 50% 100%;
+      -webkit-transform: rotateX(0);
+      transform: rotateX(0);
+    }
+
+    .flip-bottom {
+      z-index: 1;
+      -webkit-transform-origin: 50% 0;
+      transform-origin: 50% 0;
+      -webkit-transform: rotateX(90deg);
+      transform: rotateX(90deg);
+    }
+
+    .flap.animate .flip-top {
+      z-index: 4;
+      -webkit-transition: -webkit-transform 0.28s ease-in;
+      transition: transform 0.28s ease-in;
+      -webkit-transform: rotateX(-90deg);
+      transform: rotateX(-90deg);
+    }
+
+    .flap.animate .flip-bottom {
+      z-index: 5;
+      -webkit-transition: -webkit-transform 0.28s ease-out 0.28s;
+      transition: transform 0.28s ease-out 0.28s;
+      -webkit-transform: rotateX(0);
+      transform: rotateX(0);
+    }
+
+    .clock-colon {
+      display: inline-block;
+      margin: 0 2px;
+      color: #f5b96c;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 58px;
+      font-weight: bold;
+      line-height: 116px;
+      vertical-align: middle;
+    }
+
+    .clock-date {
+      margin: 15px 0 0;
+      color: #c1c9d4;
+      font-size: 17px;
+      letter-spacing: 0.5px;
+    }
+
+    .weather-heading-row {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+
+    .weather-heading-row .panel-heading {
+      margin-bottom: 10px;
+    }
+
+    .weather-content {
+      text-align: center;
+    }
+
+    .weather-current {
+      position: relative;
+      min-height: 110px;
+      padding: 5px 4px 0 76px;
+      text-align: left;
+    }
+
+    .weather-icon {
+      position: absolute;
+      top: 5px;
+      left: 2px;
+      width: 64px;
+      height: 64px;
+      color: #f5b96c;
+      font-size: 50px;
+      line-height: 64px;
+      text-align: center;
+    }
+
+    .temperature {
+      display: inline-block;
+      margin: 0 8px 0 0;
+      color: #f6f2e9;
+      font-size: 43px;
+      font-weight: 300;
+      letter-spacing: -2px;
+      line-height: 50px;
+      vertical-align: middle;
+    }
+
+    .weather-description {
+      margin: 0 0 5px;
+      color: #c1c9d4;
+      font-size: 15px;
+    }
+
+    .weather-details {
+      margin: 0;
+      color: #a5b0c1;
+      font-size: 12px;
+    }
+
+    .rain-warning {
+      display: none;
+      margin: 4px 0 7px;
+      padding: 7px 10px;
+      border: 1px solid #a26850;
+      border-radius: 14px;
+      background: #513b3d;
+      color: #ffd2ad;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .rain-warning.visible {
+      display: block;
+    }
+
+    .forecast {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      margin-top: 8px;
+      padding-top: 9px;
+      border-top: 1px solid #414b60;
+    }
+
+    .forecast-day {
+      display: block;
+      width: 33.333%;
+      min-width: 0;
+      color: #c1c9d4;
+      text-align: center;
+    }
+
+    .forecast-day + .forecast-day {
+      border-left: 1px solid #414b60;
+    }
+
+    .forecast-name {
+      display: block;
+      color: #a5b0c1;
+      font-size: 12px;
+    }
+
+    .forecast-icon {
+      display: block;
+      height: 28px;
+      color: #f5b96c;
+      font-size: 23px;
+      line-height: 28px;
+    }
+
+    .forecast-temperatures {
+      display: block;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .forecast-temperatures strong {
+      color: #f2f4f8;
+      font-weight: 600;
+    }
+
+    .weather-status,
+    .shopping-status {
+      min-height: 15px;
+      margin: 7px 0 0;
+      color: #a5b0c1;
+      font-size: 11px;
+    }
+
+    .weather-status {
+      margin-top: 5px;
+    }
+
+    .calendar-embed {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #f7f8fa;
+    }
+
+    .calendar-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #f7f8fa;
+    }
+
+    .shopping-form {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: flex;
+      width: 100%;
+      margin: 0 0 8px;
+    }
+
+    .shopping-input {
+      display: block;
+      min-width: 0;
+      height: 40px;
+      margin-right: 8px;
+      padding: 0 12px;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      border: 1px solid #47536b;
+      border-radius: 20px;
+      outline: none;
+      background: #20283a;
+      color: #f2f4f8;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .shopping-input:focus {
+      border-color: #f5b96c;
+    }
+
+    .add-button,
+    .clear-button,
+    .night-button,
+    .refresh-button {
+      border: 0;
+      border-radius: 22px;
+      color: #1e2433;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      -webkit-appearance: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .add-button {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 20px;
+      background: #f5b96c;
+      font-size: 14px;
+    }
+
+    .clear-button {
+      height: 32px;
+      padding: 0 14px;
+      background: #e6a2a2;
+      font-size: 12px;
+    }
+
+    .night-button {
+      height: 34px;
+      padding: 0 15px;
+      background: #bdafea;
+      font-size: 13px;
+    }
+
+    .refresh-button {
+      height: 30px;
+      padding: 0 12px;
+      background: #9bd6c3;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .add-button:active,
+    .clear-button:active,
+    .night-button:active,
+    .refresh-button:active {
+      opacity: 0.78;
+    }
+
+    .shopping-list {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      flex: 1;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      list-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .shopping-item {
+      min-height: 36px;
+      padding: 8px 9px 7px;
+      border-bottom: 1px solid #414b60;
+      color: #e3e7ed;
+      font-size: 14px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .shopping-item:before {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      margin: 0 10px 0 1px;
+      border: 1px solid #8793a7;
+      border-radius: 50%;
+      color: #1e2433;
+      content: "";
+      text-align: center;
+      vertical-align: -4px;
+      line-height: 16px;
+    }
+
+    .shopping-item.completed {
+      color: #929daf;
+      text-decoration: line-through;
+    }
+
+    .shopping-item.completed:before {
+      border-color: #9bd6c3;
+      background: #9bd6c3;
+      content: "\2713";
+    }
+
+    .empty-list {
+      padding: 10px 4px;
+      color: #a5b0c1;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .shopping-footer {
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 auto;
+      flex: 0 0 auto;
+      margin-top: 7px;
+      text-align: right;
+    }
+
+    .night-overlay {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: none;
+      background: rgba(0, 0, 0, 0.9);
+      text-align: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .night-overlay.visible {
+      display: block;
+    }
+
+    .night-clock {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 0;
+      margin-top: -42px;
+      color: #6b2929;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 68px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      text-shadow: 0 0 12px rgba(100, 25, 25, 0.22);
+    }
+
+    @media (max-width: 760px) {
+      .page-title {
+        font-size: 16px;
+      }
+
+      .header-date {
+        font-size: 12px;
+      }
+
+      .left-column {
+        width: 45%;
+      }
+
+      .right-column {
+        width: 55%;
+      }
+
+      .panel {
+        padding: 12px;
+      }
+
+      .flap {
+        width: 40px;
+        height: 68px;
+        margin: 0 1px;
+        font-size: 48px;
+        line-height: 68px;
+      }
+
+      .flap-top:before,
+      .flip-top:before {
+        height: 34px;
+      }
+
+      .flap-bottom:before,
+      .flip-bottom:before {
+        top: -34px;
+        height: 34px;
+      }
+
+      .clock-colon {
+        margin: 0;
+        font-size: 32px;
+        line-height: 68px;
+      }
+
+      .clock {
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <h1 class="page-title">Home Dashboard</h1>
+    <div class="header-date" id="headerDate"></div>
+    <button class="night-button" id="nightToggle" type="button" aria-pressed="false">🌙 Night</button>
+  </header>
+
+  <main class="dashboard">
+    <div class="dashboard-column left-column">
+      <section class="panel clock-panel" aria-label="Local time">
+      <h2 class="panel-heading">Rotterdam · Local time</h2>
+      <div class="clock" aria-label="Current time">
+        <div class="clock-group">
+          <div class="flap" id="hourTens" aria-hidden="true">
+            <span class="flap-top" data-digit="0"></span><span class="flap-bottom" data-digit="0"></span>
+            <span class="flip-top" data-digit="0"></span><span class="flip-bottom" data-digit="0"></span>
+          </div><div class="flap" id="hourOnes" aria-hidden="true">
+            <span class="flap-top" data-digit="0"></span><span class="flap-bottom" data-digit="0"></span>
+            <span class="flip-top" data-digit="0"></span><span class="flip-bottom" data-digit="0"></span>
+          </div>
+        </div><span class="clock-colon" aria-hidden="true">:</span><div class="clock-group">
+          <div class="flap" id="minuteTens" aria-hidden="true">
+            <span class="flap-top" data-digit="0"></span><span class="flap-bottom" data-digit="0"></span>
+            <span class="flip-top" data-digit="0"></span><span class="flip-bottom" data-digit="0"></span>
+          </div><div class="flap" id="minuteOnes" aria-hidden="true">
+            <span class="flap-top" data-digit="0"></span><span class="flap-bottom" data-digit="0"></span>
+            <span class="flip-top" data-digit="0"></span><span class="flip-bottom" data-digit="0"></span>
+          </div>
+        </div>
+      </div>
+      <p class="clock-date" id="clockDate"></p>
+      </section>
+
+      <section class="panel weather-panel" aria-label="Rotterdam weather">
+      <div class="weather-heading-row">
+        <h2 class="panel-heading">Weather · Rotterdam</h2>
+        <button class="refresh-button" id="refreshWeather" type="button">🔄 Refresh</button>
+      </div>
+      <div class="weather-content">
+        <div class="weather-current">
+          <div class="weather-icon" id="weatherIcon" aria-hidden="true">…</div>
+          <p class="temperature" id="temperature">--°</p>
+          <p class="weather-description" id="weatherDescription">Loading local weather</p>
+          <p class="weather-details" id="weatherDetails">Feels like --° · Wind -- km/h</p>
+        </div>
+        <div class="forecast" id="weatherForecast" aria-label="3-day forecast">
+          <div class="forecast-day"><span class="forecast-name">Today</span><span class="forecast-icon">…</span><span class="forecast-temperatures">--° / --°</span></div>
+          <div class="forecast-day"><span class="forecast-name">—</span><span class="forecast-icon">…</span><span class="forecast-temperatures">--° / --°</span></div>
+          <div class="forecast-day"><span class="forecast-name">—</span><span class="forecast-icon">…</span><span class="forecast-temperatures">--° / --°</span></div>
+        </div>
+        <div class="rain-warning" id="rainWarning" role="status">Rain warning · over 40% chance</div>
+        <p class="weather-status" id="weatherStatus" role="status"></p>
+      </div>
+      </section>
+    </div>
+
+    <div class="dashboard-column right-column">
+      <section class="panel calendar-panel" aria-label="Shared family calendar">
+        <h2 class="panel-heading">Family calendar</h2>
+        <div class="calendar-embed">
+          <iframe
+            class="calendar-frame"
+            title="Shared family calendar"
+            src="https://calendar.google.com/calendar/embed?height=600&amp;wkst=2&amp;ctz=Europe%2FAmsterdam&amp;showPrint=0&amp;mode=AGENDA&amp;src=b2xpdmlhLnZpbmNlbnQuMUBnbWFpbC5jb20&amp;src=ZjgwMTIzYzJlM2NiNjU4Nzk4Zjg0YjdkZjkzOWJiZDgzOTFlN2FmNTJiYWY4Y2U1OGYzZDI2NTE1MWYzNWI5ZEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;src=cXZkcHNqb25uMjljNXZxYnJ0NDFmZ2hnOTBAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&amp;src=a3JmN3Mxa2k4dHRjaDU5NXV1NjJsczYyNzBAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&amp;src=NGZzYTMzc2tnOWZtcnE1bTFoYW9hZmZzaGtAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&amp;src=ZmFtaWx5MTY2NDE2NTc1ODI5MTQ1MzAzODlAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ&amp;src=ZnIuZHV0Y2gjaG9saWRheUBncm91cC52LmNhbGVuZGFyLmdvb2dsZS5jb20&amp;color=%23ff2968&amp;color=%233f51b5&amp;color=%23cc73e1&amp;color=%231badf8&amp;color=%2363da38&amp;color=%23a79b8e&amp;color=%23a2845e"
+            frameborder="0"
+            scrolling="no"></iframe>
+        </div>
+      </section>
+
+      <section class="panel shopping-panel" aria-label="Shopping list">
+        <h2 class="panel-heading">Shopping list</h2>
+        <form class="shopping-form" id="shoppingForm">
+          <input class="shopping-input" id="shoppingInput" type="text" placeholder="Add an item…" autocomplete="off" aria-label="Shopping item">
+          <button class="add-button" type="submit">➕ Add</button>
+        </form>
+        <ul class="shopping-list" id="shoppingList" aria-label="Shopping items"></ul>
+        <div class="shopping-footer">
+          <button class="clear-button" id="clearCompleted" type="button">🗑 Clear completed</button>
+        </div>
+        <p class="shopping-status" id="shoppingStatus" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <div class="night-overlay" id="nightOverlay" role="button" tabindex="0" aria-label="Night mode. Tap to wake for 30 seconds.">
+    <div class="night-clock" id="nightClock"></div>
+  </div>
+
+  <script>
+    (function () {
+      var weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=51.92&longitude=4.48&current_weather=true&hourly=apparent_temperature,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=Europe%2FAmsterdam&temperature_unit=celsius&windspeed_unit=kmh";
+      var storageKey = "ipad-dashboard-shopping-list";
+      var weatherStatus = document.getElementById("weatherStatus");
+      var shoppingStatus = document.getElementById("shoppingStatus");
+      var nightOverlay = document.getElementById("nightOverlay");
+      var nightClock = document.getElementById("nightClock");
+      var nightToggle = document.getElementById("nightToggle");
+      var items = [];
+      var manualNight = false;
+      var wakeUntil = 0;
+      var weatherDescriptions = {
+        0: "Clear sky",
+        1: "Mainly clear",
+        2: "Partly cloudy",
+        3: "Overcast",
+        45: "Fog",
+        48: "Depositing rime fog",
+        51: "Light drizzle",
+        53: "Moderate drizzle",
+        55: "Dense drizzle",
+        56: "Freezing drizzle",
+        57: "Dense freezing drizzle",
+        61: "Slight rain",
+        63: "Moderate rain",
+        65: "Heavy rain",
+        66: "Freezing rain",
+        67: "Heavy freezing rain",
+        71: "Slight snow",
+        73: "Moderate snow",
+        75: "Heavy snow",
+        77: "Snow grains",
+        80: "Rain showers",
+        81: "Moderate showers",
+        82: "Violent showers",
+        85: "Snow showers",
+        86: "Heavy snow showers",
+        95: "Thunderstorm",
+        96: "Thunderstorm with hail",
+        99: "Thunderstorm with heavy hail"
+      };
+
+      function pad(value) {
+        return value < 10 ? "0" + value : String(value);
+      }
+
+      function updateDateAndClock() {
+        var now = new Date();
+        var time = pad(now.getHours()) + pad(now.getMinutes());
+        var ids = ["hourTens", "hourOnes", "minuteTens", "minuteOnes"];
+        var i;
+        var flap;
+        var oldDigit;
+        var newDigit;
+        var top;
+        var bottom;
+        var flipTop;
+        var flipBottom;
+
+        for (i = 0; i < ids.length; i += 1) {
+          flap = document.getElementById(ids[i]);
+          oldDigit = flap.getAttribute("data-current");
+          newDigit = time.charAt(i);
+          if (oldDigit !== newDigit) {
+            top = flap.getElementsByClassName("flap-top")[0];
+            bottom = flap.getElementsByClassName("flap-bottom")[0];
+            flipTop = flap.getElementsByClassName("flip-top")[0];
+            flipBottom = flap.getElementsByClassName("flip-bottom")[0];
+            flipTop.setAttribute("data-digit", oldDigit === null ? newDigit : oldDigit);
+            flipBottom.setAttribute("data-digit", newDigit);
+            top.setAttribute("data-digit", oldDigit === null ? newDigit : oldDigit);
+            bottom.setAttribute("data-digit", oldDigit === null ? newDigit : oldDigit);
+            flap.setAttribute("data-current", newDigit);
+            if (oldDigit !== null) {
+              flap.className = "flap";
+              window.setTimeout((function (currentFlap) {
+                return function () {
+                  currentFlap.className = "flap animate";
+                };
+              }(flap)), 20);
+              window.setTimeout((function (currentFlap, digit, topFace, bottomFace) {
+                return function () {
+                  topFace.setAttribute("data-digit", digit);
+                  bottomFace.setAttribute("data-digit", digit);
+                  currentFlap.getElementsByClassName("flip-top")[0].setAttribute("data-digit", digit);
+                  currentFlap.getElementsByClassName("flip-bottom")[0].setAttribute("data-digit", digit);
+                  currentFlap.className = "flap";
+                };
+              }(flap, newDigit, top, bottom)), 620);
+            } else {
+              top.setAttribute("data-digit", newDigit);
+              bottom.setAttribute("data-digit", newDigit);
+            }
+          }
+        }
+
+        document.getElementById("clockDate").innerHTML = now.toLocaleDateString("en-GB", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+        document.getElementById("headerDate").innerHTML = now.toLocaleDateString("en-GB", {
+          weekday: "short",
+          day: "numeric",
+          month: "short"
+        });
+        nightClock.innerHTML = pad(now.getHours()) + ":" + pad(now.getMinutes());
+        updateNightMode(now);
+      }
+
+      function updateNightMode(now) {
+        var minutes = now.getHours() * 60 + now.getMinutes();
+        var automaticNight = minutes >= 23 * 60 || minutes < 6 * 60 + 30;
+        var shouldDim = (automaticNight || manualNight) && now.getTime() >= wakeUntil;
+        nightOverlay.className = shouldDim ? "night-overlay visible" : "night-overlay";
+      }
+
+      function weatherSymbol(code) {
+        if (code === 0 || code === 1) {
+          return "☀";
+        }
+        if (code === 2 || code === 3 || code === 45 || code === 48) {
+          return "☁";
+        }
+        if (code >= 71 && code <= 86) {
+          return "❄";
+        }
+        if (code >= 95) {
+          return "⚡";
+        }
+        if (code >= 51 && code <= 67 || code >= 80 && code <= 82) {
+          return "☂";
+        }
+        return "☁";
+      }
+
+      function forecastDayName(dateText, index) {
+        var date;
+        if (index === 0) {
+          return "Today";
+        }
+        date = new Date(dateText + "T12:00:00");
+        if (isNaN(date.getTime())) {
+          return dateText;
+        }
+        return date.toLocaleDateString("en-GB", { weekday: "short" });
+      }
+
+      function currentHourIndex(times, weatherTime) {
+        var date = new Date();
+        var today = date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+        var hourStamp = today + "T" + pad(date.getHours()) + ":00";
+        var i;
+        if (!times) {
+          return -1;
+        }
+        if (weatherTime) {
+          for (i = 0; i < times.length; i += 1) {
+            if (times[i] === weatherTime) {
+              return i;
+            }
+          }
+        }
+        for (i = 0; i < times.length; i += 1) {
+          if (times[i] >= hourStamp) {
+            return i;
+          }
+        }
+        return -1;
+      }
+
+      function updateRainWarning(data) {
+        var warning = document.getElementById("rainWarning");
+        var hourly = data.hourly;
+        var daily = data.daily;
+        var probabilities = hourly && hourly.precipitation_probability;
+        var times = hourly && hourly.time;
+        var dailyProbabilities = daily && daily.precipitation_probability_max;
+        var startIndex = currentHourIndex(times, data.current_weather && data.current_weather.time);
+        var maxProbability = -1;
+        var i;
+        var endIndex;
+        if (daily && daily.time && daily.time.length &&
+            dailyProbabilities && typeof dailyProbabilities[0] === "number") {
+          maxProbability = dailyProbabilities[0];
+        }
+        if (probabilities && times && probabilities.length && times.length) {
+          if (startIndex >= 0) {
+            endIndex = Math.min(startIndex + 24, probabilities.length);
+            for (i = startIndex; i < endIndex; i += 1) {
+              if (typeof probabilities[i] === "number" && probabilities[i] > maxProbability) {
+                maxProbability = probabilities[i];
+              }
+            }
+          }
+        }
+        warning.className = maxProbability > 40 ? "rain-warning visible" : "rain-warning";
+      }
+
+      function updateForecast(daily) {
+        var forecast = document.getElementById("weatherForecast");
+        var days = forecast.getElementsByClassName("forecast-day");
+        var i;
+        var day;
+        var code;
+        var high;
+        var low;
+        var name;
+        var icon;
+        var temperatures;
+        if (!daily || !daily.time || !daily.weather_code ||
+            !daily.temperature_2m_max || !daily.temperature_2m_min) {
+          return false;
+        }
+        for (i = 0; i < 3; i += 1) {
+          if (typeof daily.weather_code[i] !== "number" ||
+              typeof daily.temperature_2m_max[i] !== "number" ||
+              typeof daily.temperature_2m_min[i] !== "number") {
+            return false;
+          }
+          day = days[i];
+          code = daily.weather_code[i];
+          high = Math.round(daily.temperature_2m_max[i]);
+          low = Math.round(daily.temperature_2m_min[i]);
+          name = day.getElementsByClassName("forecast-name")[0];
+          icon = day.getElementsByClassName("forecast-icon")[0];
+          temperatures = day.getElementsByClassName("forecast-temperatures")[0];
+          name.innerHTML = forecastDayName(daily.time[i], i);
+          icon.innerHTML = weatherSymbol(code);
+          temperatures.innerHTML = "<strong>" + high + "°</strong> / " + low + "°";
+          icon.setAttribute("role", "img");
+          icon.setAttribute("aria-label", weatherDescriptions[code] || "Forecast conditions");
+          temperatures.setAttribute("aria-label", "High " + high + " degrees, low " + low + " degrees");
+        }
+        return true;
+      }
+
+      function loadWeather() {
+        var request = new XMLHttpRequest();
+        request.open("GET", weatherUrl, true);
+        request.onreadystatechange = function () {
+          var data;
+          var current;
+          var description;
+          var forecastAvailable;
+          var hourIndex;
+          if (request.readyState !== 4) {
+            return;
+          }
+          if (request.status < 200 || request.status >= 300) {
+            weatherStatus.innerHTML = "Weather unavailable. Retrying in 10 minutes.";
+            return;
+          }
+          try {
+            data = JSON.parse(request.responseText);
+          } catch (error) {
+            weatherStatus.innerHTML = "Could not read the weather response.";
+            return;
+          }
+          if (!data || !data.current_weather || typeof data.current_weather.temperature !== "number") {
+            weatherStatus.innerHTML = "Weather data is currently unavailable.";
+            return;
+          }
+          current = data.current_weather;
+          description = weatherDescriptions[current.weathercode] || "Current conditions";
+          forecastAvailable = updateForecast(data.daily);
+          updateRainWarning(data);
+          hourIndex = currentHourIndex(data.hourly && data.hourly.time, current.time);
+          document.getElementById("temperature").innerHTML = Math.round(current.temperature) + "°";
+          document.getElementById("weatherDescription").innerHTML = description;
+          document.getElementById("weatherIcon").innerHTML = weatherSymbol(current.weathercode);
+          document.getElementById("weatherDetails").innerHTML = "Feels like " +
+            (hourIndex >= 0 && data.hourly && data.hourly.apparent_temperature &&
+            typeof data.hourly.apparent_temperature[hourIndex] === "number" ?
+              Math.round(data.hourly.apparent_temperature[hourIndex]) + "°" : "--°") +
+            " · Wind " + Math.round(current.windspeed) + " km/h";
+          if (forecastAvailable) {
+            weatherStatus.innerHTML = "Updated " + new Date().toLocaleTimeString("en-GB", {
+              hour: "2-digit",
+              minute: "2-digit"
+            });
+          } else {
+            weatherStatus.innerHTML = "3-day forecast is currently unavailable.";
+          }
+        };
+        request.onerror = function () {
+          weatherStatus.innerHTML = "Weather connection failed. Retrying in 10 minutes.";
+        };
+        request.send(null);
+      }
+
+      function saveItems() {
+        try {
+          window.localStorage.setItem(storageKey, JSON.stringify(items));
+          shoppingStatus.innerHTML = "";
+        } catch (error) {
+          shoppingStatus.innerHTML = "Could not save your list. Check Safari storage settings.";
+        }
+      }
+
+      function renderItems() {
+        var list = document.getElementById("shoppingList");
+        var i;
+        var item;
+        var row;
+
+        while (list.firstChild) {
+          list.removeChild(list.firstChild);
+        }
+        if (!items.length) {
+          row = document.createElement("li");
+          row.className = "empty-list";
+          row.appendChild(document.createTextNode("Your list is empty."));
+          list.appendChild(row);
+          return;
+        }
+        for (i = 0; i < items.length; i += 1) {
+          item = items[i];
+          row = document.createElement("li");
+          row.className = item.completed ? "shopping-item completed" : "shopping-item";
+          row.setAttribute("data-index", String(i));
+          row.setAttribute("role", "button");
+          row.setAttribute("tabindex", "0");
+          row.appendChild(document.createTextNode(item.text));
+          list.appendChild(row);
+        }
+      }
+
+      function loadItems() {
+        var saved;
+        var parsed;
+        var i;
+        try {
+          saved = window.localStorage.getItem(storageKey);
+        } catch (error) {
+          shoppingStatus.innerHTML = "Safari could not access local storage; this list will not persist.";
+          renderItems();
+          return;
+        }
+        if (!saved) {
+          renderItems();
+          return;
+        }
+        try {
+          parsed = JSON.parse(saved);
+          if (Object.prototype.toString.call(parsed) !== "[object Array]") {
+            throw new Error("Saved shopping list is not an array.");
+          }
+          for (i = 0; i < parsed.length; i += 1) {
+            if (!parsed[i] || typeof parsed[i].text !== "string" || typeof parsed[i].completed !== "boolean") {
+              throw new Error("Saved shopping item is invalid.");
+            }
+          }
+          items = parsed;
+        } catch (error) {
+          shoppingStatus.innerHTML = "Saved list data is invalid and could not be loaded.";
+        }
+        renderItems();
+      }
+
+      document.getElementById("shoppingForm").onsubmit = function (event) {
+        var input = document.getElementById("shoppingInput");
+        var text = input.value.replace(/^\s+|\s+$/g, "");
+        if (event && event.preventDefault) {
+          event.preventDefault();
+        }
+        if (!text) {
+          input.focus();
+          return false;
+        }
+        items.push({ text: text, completed: false });
+        input.value = "";
+        saveItems();
+        renderItems();
+        input.focus();
+        return false;
+      };
+
+      document.getElementById("shoppingList").onclick = function (event) {
+        var target = event.target || event.srcElement;
+        var index;
+        while (target && target !== this && !target.getAttribute("data-index")) {
+          target = target.parentNode;
+        }
+        if (!target || target === this) {
+          return;
+        }
+        index = parseInt(target.getAttribute("data-index"), 10);
+        if (isNaN(index) || !items[index]) {
+          return;
+        }
+        items[index].completed = !items[index].completed;
+        saveItems();
+        renderItems();
+      };
+
+      document.getElementById("shoppingList").onkeydown = function (event) {
+        var key = event.key || event.keyCode;
+        var target = event.target || event.srcElement;
+        if (key === "Enter" || key === " " || key === 13 || key === 32) {
+          if (event.preventDefault) {
+            event.preventDefault();
+          }
+          if (target && target.getAttribute("data-index") !== null) {
+            target.click();
+          }
+        }
+      };
+
+      document.getElementById("clearCompleted").onclick = function () {
+        var remaining = [];
+        var i;
+        for (i = 0; i < items.length; i += 1) {
+          if (!items[i].completed) {
+            remaining.push(items[i]);
+          }
+        }
+        items = remaining;
+        saveItems();
+        renderItems();
+      };
+
+      nightToggle.onclick = function () {
+        manualNight = !manualNight;
+        nightToggle.setAttribute("aria-pressed", manualNight ? "true" : "false");
+        updateNightMode(new Date());
+      };
+
+      nightOverlay.onclick = function () {
+        wakeUntil = new Date().getTime() + 30000;
+        updateNightMode(new Date());
+      };
+
+      nightOverlay.onkeydown = function (event) {
+        var key = event.key || event.keyCode;
+        if (key === "Enter" || key === " " || key === 13 || key === 32) {
+          if (event.preventDefault) {
+            event.preventDefault();
+          }
+          wakeUntil = new Date().getTime() + 30000;
+          updateNightMode(new Date());
+        }
+      };
+
+      document.getElementById("refreshWeather").onclick = loadWeather;
+
+      updateDateAndClock();
+      window.setInterval(updateDateAndClock, 1000);
+      loadItems();
+      loadWeather();
+      window.setInterval(loadWeather, 600000);
+    }());
+  </script>
+</body>
+</html>
